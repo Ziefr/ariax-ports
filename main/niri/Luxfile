@@ -1,0 +1,27 @@
+pkgname="niri"
+pkgver="26.04"
+pkgrel="0"
+pkgdesc="Scrollable-tiling Wayland compositor"
+maintainer="arsenical@tutanota.com"
+url="https://github.com/YaLTeR/niri"
+license="GPL-3.0-or-later"
+arch="x86_64"
+source="https://github.com/YaLTeR/niri/archive/refs/tags/v$pkgver.tar.gz"
+sha256=""
+
+depends="wayland mesa libdisplay-info libinput libxkbcommon pango cairo pixman pipewire seatd"
+makedepends="rust clang pkgconf eudev-dev glib-dev libdisplay-info-dev libinput-dev libseat-dev libxkbcommon-dev mesa-dev pango-dev pipewire-dev"
+
+build() {
+    cd "$srcdir/niri-$pkgver"
+    # We drop systemd integration because Ariax uses OpenRC.
+    cargo build --release --no-default-features --features dbus,xdp-gnome-screencast
+}
+
+install() {
+    cd "$srcdir/niri-$pkgver"
+    install -Dm755 target/release/niri "$pkgdir/usr/bin/niri"
+    install -Dm755 resources/niri-session "$pkgdir/usr/bin/niri-session"
+    install -Dm644 resources/niri.desktop "$pkgdir/usr/share/wayland-sessions/niri.desktop"
+    install -Dm644 resources/niri-portals.conf "$pkgdir/usr/share/xdg-desktop-portal/niri-portals.conf"
+}
