@@ -1,0 +1,30 @@
+pkgname="luxpkg"
+pkgver="0.1.0"
+pkgrel="0"
+pkgdesc="The Ariax package manager, written in Rust"
+maintainer="Ziefr <arsenical@tutanota.com>"
+url="https://github.com/Ziefr/luxpkg"
+license="MIT"
+arch="x86_64"
+source="https://github.com/Ziefr/luxpkg/archive/refs/tags/v$pkgver.tar.gz"
+sha256="1ecf2493992a265f35cd98e25f383b7e989ba7c4eca462bd365552567894e17d"
+
+depends="glibc gcc-libs"
+makedepends="rust"
+
+build() {
+    cd "$srcdir/luxpkg-$pkgver"
+    cargo build --release
+}
+
+install() {
+    cd "$srcdir/luxpkg-$pkgver"
+    install -Dm755 target/release/luxpkg "$pkgdir/usr/bin/luxpkg"
+
+    mkdir -p "$pkgdir/etc/luxpkg"
+    cat > "$pkgdir/etc/luxpkg/repos.conf" << 'EOF'
+# Ariax default repositories
+BINARY_REPO="https://repo.ariax.org/binaries/x86_64"
+SOURCE_REPO="https://github.com/Ziefr/ariax-ports.git"
+EOF
+}
