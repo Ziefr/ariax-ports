@@ -1,0 +1,15 @@
+pkgname="desktop-kde"
+pkgver="1.0"
+pkgrel="0"
+pkgdesc="KDE Plasma desktop environment meta-package"
+maintainer="Ziefr <arsenical@tutanota.com>"
+url="https://kde.org"
+license="MIT"
+arch="x86_64"
+source=""
+
+depends="plasma-meta sddm networkmanager konsole dolphin"
+makedepends=""
+
+build() { :; }
+install() { :; }

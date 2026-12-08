@@ -1,0 +1,16 @@
+pkgname="desktop-niri"
+pkgver="1.0"
+pkgrel="0"
+pkgdesc="Minimal Wayland desktop with Niri, greetd, and essential utilities"
+maintainer="Ziefr <arsenical@tutanota.com>"
+url="https://github.com/YaLTeR/niri"
+license="MIT"
+arch="x86_64"
+source=""
+
+# The essentials for a usable Niri session
+depends="niri greetd tuigreet ariax-config-greetd networkmanager pipewire wireplumber xwayland-satellite fuzzel foot swaybg swayidle swaylock"
+makedepends=""
+
+build() { :; }
+install() { :; }

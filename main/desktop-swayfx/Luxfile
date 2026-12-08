@@ -1,0 +1,15 @@
+pkgname="desktop-swayfx"
+pkgver="1.0"
+pkgrel="0"
+pkgdesc="Wayland desktop with SwayFX and essential utilities"
+maintainer="Ziefr <arsenical@tutanota.com>"
+url="https://github.com/WillPower3309/swayfx"
+license="MIT"
+arch="x86_64"
+source=""
+
+depends="swayfx greetd tuigreet ariax-config-greetd networkmanager pipewire wireplumber xwayland-satellite fuzzel foot swaybg swayidle swaylock"
+makedepends=""
+
+build() { :; }
+install() { :; }
