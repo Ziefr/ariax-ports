@@ -1,0 +1,14 @@
+pkgname="ariax-artwork"
+pkgver="1.0"
+pkgrel="0"
+pkgdesc="Default artwork and logos for Ariax"
+maintainer="Ziefr <arsenical@tutanota.com>"
+url="https://github.com/Ziefr/ariax"
+license="MIT"
+arch="x86_64"
+source=""
+
+install() {
+    # fastfetch thing
+    install -Dm644 "$srcdir/ariax.txt" "$pkgdir/etc/fastfetch/ariaks.txt"
+}
