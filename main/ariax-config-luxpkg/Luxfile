@@ -1,0 +1,22 @@
+pkgname="ariax-config-luxpkg"
+pkgver="0.1"
+pkgrel="0"
+pkgdesc="Default luxpkg repository configuration"
+maintainer="Ziefr <arsenical@tutanota.com>"
+url="https://github.com/Ziefr/ariax"
+license="MIT"
+arch="x86_64"
+source=""
+
+install() {
+    mkdir -p "$pkgdir/etc/luxpkg"
+
+    cat > "$pkgdir/etc/luxpkg/repos.conf" << 'EOF'
+# Ariax Binary Repository Configuration
+# URL where pre-compiled .lux packages are hosted
+BINARY_REPO="https://repo.ariax.org/binaries/x86_64"
+
+# URL where the source recipes (Luxfiles) are hosted
+SOURCE_REPO="https://github.com/Ziefr/ariax-ports.git"
+EOF
+}
