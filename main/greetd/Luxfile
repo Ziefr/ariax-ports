@@ -1,0 +1,27 @@
+pkgname="greetd"
+pkgver="0.10.3"
+pkgrel="0"
+pkgdesc="A lightweight, flexible login manager daemon"
+maintainer="Ziefr <arsenical@tutanota.com>"
+url="https://git.sr.ht/~kennylevinsen/greetd"
+license="GPL-3.0-only"
+arch="x86_64"
+source="https://git.sr.ht/~kennylevinsen/greetd/archive/$pkgver.tar.gz"
+sha256=""
+
+depends=""
+makedepends="zig"
+
+build() {
+    cd "$srcdir/greetd-$pkgver"
+    # greetd uses Zig for building. This creates the release binary.
+    zig build -Doptimize=ReleaseSafe --prefix "$pkgdir/usr"
+}
+
+install() {
+    cd "$srcdir/greetd-$pkgver"
+    # Install the OpenRC service script
+    install -Dm755 contrib/greetd.openrc "$pkgdir/etc/init.d/greetd"
+    # Install the PAM configuration
+    install -Dm644 pam/greetd.pam "$pkgdir/etc/pam.d/greetd"
+}

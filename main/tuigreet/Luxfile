@@ -1,0 +1,23 @@
+pkgname="tuigreet"
+pkgver="0.9.1"
+pkgrel="0"
+pkgdesc="A console-based user interface for greetd"
+maintainer="Ziefr <arsenical@tutanota.com>"
+url="https://github.com/apognu/tuigreet"
+license="GPL-3.0-only"
+arch="x86_64"
+source="https://github.com/apognu/tuigreet/archive/refs/tags/v$pkgver.tar.gz"
+sha256=""
+
+depends="greetd"
+makedepends="rust pkgconf"
+
+build() {
+    cd "$srcdir/tuigreet-$pkgver"
+    cargo build --release
+}
+
+install() {
+    cd "$srcdir/tuigreet-$pkgver"
+    install -Dm755 target/release/tuigreet "$pkgdir/usr/bin/tuigreet"
+}
