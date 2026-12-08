@@ -1,0 +1,54 @@
+pkgname="ariax-config-greetd"
+pkgver="0.1"
+pkgrel="0"
+pkgdesc="Default greetd configuration for Ariax (tuigreet + niri)"
+maintainer="Ziefr <arsenical@tutanota.com>"
+url="https://github.com/Ziefr/ariax"
+license="MIT"
+arch="x86_64"
+source=""
+
+depends="greetd tuigreet niri"
+
+install() {
+    mkdir -p "$pkgdir/etc/greetd"
+    
+    cat > "$pkgdir/etc/greetd/config.toml" << 'EOF'
+[terminal]
+vt = 1
+
+[default_session]
+command = "tuigreet --cmd niri-session"
+user = "greeter"
+EOF
+
+    mkdir -p "$pkgdir/etc/conf.d"
+    cat > "$pkgdir/etc/conf.d/greetd" << 'EOF'
+# OpenRC configuration for greetd
+greetd_user="greeter"
+greetd_command="/usr/bin/greetd"
+EOF
+
+    mkdir -p "$pkgdir/etc/init.d"
+    cat > "$pkgdir/etc/init.d/greetd" << 'EOF'
+#!/sbin/openrc-run
+
+name="greetd"
+description="A lightweight login manager"
+
+command="/usr/bin/greetd"
+command_args="--config /etc/greetd/config.toml"
+command_user="root"
+
+depend() {
+    need localmount
+    after bootmisc
+}
+EOF
+
+    chmod +x "$pkgdir/etc/init.d/greetd"
+    
+    # Create the greeter user
+    mkdir -p "$pkgdir/usr/share/ariax"
+    echo "greeter:x:1000:1000:Greeter:/var/lib/greeter:/sbin/nologin" > "$pkgdir/usr/share/ariax/greeter_user.txt"
+}
