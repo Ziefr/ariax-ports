@@ -1,0 +1,41 @@
+pkgname="ariax-config-grub"
+pkgver="0.1"
+pkgrel="0"
+pkgdesc="Default GRUB configuration for Ariax"
+maintainer="Ziefr <arsenical@tutanota.com>"
+url="https://github.com/Ziefr/ariax"
+license="MIT"
+arch="x86_64"
+source=""
+
+depends="grub"
+
+install() {
+    mkdir -p "$pkgdir/etc/default"
+
+    cat > "$pkgdir/etc/default/grub" << 'EOF'
+# Ariax default GRUB configuration
+
+# Boot the first menu entry by default
+GRUB_DEFAULT=0
+
+# Wait 3 seconds before booting
+GRUB_TIMEOUT=3
+
+# Identify the distribution
+GRUB_DISTRIBUTOR="Ariax"
+
+# Kernel command line options
+# 'quiet' hides kernel messages, 'loglevel=3' hides non-critical warnings
+GRUB_CMDLINE_LINUX_DEFAULT="quiet loglevel=3"
+
+# Empty by default, but users can add options here
+GRUB_CMDLINE_LINUX=""
+
+# Use the console for output (no graphical boot splash)
+GRUB_TERMINAL_OUTPUT="console"
+
+# Disable the recovery mode entries to keep the menu clean
+GRUB_DISABLE_RECOVERY="true"
+EOF
+}
